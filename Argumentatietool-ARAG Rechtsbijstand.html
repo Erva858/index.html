@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argumentatietool Rotterdamse Schaal | ARAG Rechtsbijstand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f2;
+  --paper:#ffffff;
+  --ink:#111111;
+  --ink-soft:#5a5a5a;
+  --line:#e6e6e3;
+  --line-strong:#d4d4d0;
+  --accent:#111111;
+  --accent-soft:#f1f1ef;
+  --accent-deep:#000000;
+  --yellow:#FFED00;
+  --yellow-soft:#fff7a8;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(0,0,0,.03), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(255,237,0,.07), transparent 45%);
+  min-height:100vh;
+}
+
+/* ---------- Header ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(8px);
+  position:sticky;top:0;z-index:20;
+}
+.head-inner{
+  max-width:1120px;margin:0 auto;padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:46px;height:46px;border-radius:10px;
+  overflow:hidden;display:block;
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.brand-mark svg{display:block}
+.brand-text strong{font-family:'Archivo Narrow','Archivo',sans-serif;font-size:19px;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand-text span{font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em;text-transform:uppercase}
+.byline{font-size:12.5px;color:var(--ink-soft);text-align:right;line-height:1.4}
+.byline b{color:var(--accent);font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1120px;margin:0 auto;padding:54px 28px 30px}
+.eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;font-weight:700;margin-bottom:16px;
+  background:var(--yellow);padding:4px 10px;border-radius:4px;
+}
+.hero h1{
+  font-family:'Archivo Narrow','Archivo',sans-serif;font-weight:700;
+  font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;
+}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--yellow) 62%);padding:0 2px}
+.hero p{
+  margin-top:20px;max-width:60ch;color:var(--ink-soft);
+  font-family:'Archivo',system-ui,sans-serif;font-size:19px;line-height:1.55;
+}
+.hero-meta{
+  margin-top:26px;display:flex;gap:10px 26px;flex-wrap:wrap;
+  font-size:13.5px;color:var(--ink-soft);
+}
+.hero-meta div{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:10px 28px 80px;display:grid;grid-template-columns:300px 1fr;gap:38px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:1fr}}
+
+/* ---------- Sidebar ---------- */
+.side{position:sticky;top:96px}
+@media(max-width:880px){.side{position:static}}
+.side h2{font-family:'Archivo Narrow','Archivo',sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;font-weight:600}
+.nav-item{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:transparent;border:1px solid transparent;border-radius:12px;
+  padding:12px 14px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:14px;
+  transition:.2s;line-height:1.35;
+}
+.nav-item:hover{background:var(--paper);border-color:var(--line)}
+.nav-item.active{background:var(--paper);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.nav-num{
+  flex:none;width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent-deep);
+  display:grid;place-items:center;font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;
+}
+.nav-item.active .nav-num{background:var(--accent);color:#fff}
+
+/* ---------- Panel ---------- */
+.panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.panel-head{padding:30px 32px 24px;border-bottom:1px solid var(--line);position:relative}
+.panel-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow)}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:10px}
+.panel-head h3{font-family:'Archivo Narrow','Archivo',sans-serif;font-weight:600;font-size:25px;line-height:1.2;letter-spacing:-.01em}
+.objection{
+  margin-top:16px;background:#faf8f2;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  font-family:'Archivo',system-ui,sans-serif;font-size:17px;font-style:italic;color:var(--ink-soft);position:relative;padding-left:46px;
+}
+.objection::before{content:"“";position:absolute;left:14px;top:6px;font-family:'Archivo Narrow','Archivo',sans-serif;font-size:40px;color:var(--line-strong);line-height:1}
+
+.panel-body{padding:28px 32px 8px}
+.section-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}
+.legal{font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink)}
+.legal p{margin-bottom:12px}
+.legal strong{font-weight:500;color:var(--accent-deep)}
+.cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cite{font-size:12.5px;background:var(--accent-soft);color:var(--accent-deep);border-radius:7px;padding:5px 11px;font-weight:500}
+
+.form{margin-top:26px;border-top:1px dashed var(--line-strong);padding-top:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.field label span{font-weight:400;color:var(--ink-soft)}
+.field input,.field textarea,.field select{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:#fcfbf7;border:1px solid var(--line-strong);border-radius:10px;padding:11px 13px;transition:.18s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.field textarea{resize:vertical;min-height:70px}
+.gen-btn{
+  margin:6px 0 30px;width:100%;background:linear-gradient(150deg,var(--accent),var(--accent-deep));
+  color:#fff;border:none;border-radius:12px;padding:15px;font-family:'Archivo',sans-serif;font-weight:600;
+  font-size:15.5px;letter-spacing:.01em;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.gen-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.gen-btn:active{transform:translateY(0)}
+
+/* ---------- Output ---------- */
+.output{padding:0 32px 32px;display:none}
+.output.show{display:block;animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.out-card{background:#fafafa;border:1px solid var(--line-strong);border-left:4px solid var(--yellow);border-radius:14px;overflow:hidden}
+.out-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:#fff}
+.out-top span{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.copy-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.18s}
+.copy-btn:hover{background:var(--accent-deep)}
+.copy-btn.done{background:var(--yellow);color:#111}
+.out-text{padding:22px 24px;font-family:'Archivo',system-ui,sans-serif;font-size:16.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+
+footer{max-width:1120px;margin:0 auto;padding:0 28px 50px;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.foot-line{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-line b{color:var(--accent)}
+.disclaimer{margin-top:14px;font-style:italic;font-family:'Archivo',system-ui,sans-serif;font-size:14px;max-width:70ch}
+.ai-note{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-strong);font-size:12.5px;color:var(--ink-soft);max-width:80ch;line-height:1.55}
+.peildatum{margin-top:18px;font-size:13px;color:var(--ink-soft);max-width:64ch;border-left:3px solid var(--yellow);padding-left:12px}
+.nav-item.nav-proactive .nav-num{background:var(--yellow);color:#111}
+.nav-item.nav-proactive{border-color:var(--line-strong)}
+.objection.is-proactive{font-style:normal;background:var(--accent-soft);border-radius:10px;padding:14px 16px 14px 46px}
+.objection.is-proactive::before{color:#bdbd00}
+.sources{max-width:1120px;margin:10px auto 0;padding:30px 28px 10px}
+.sources h2{font-family:'Archivo Narrow','Archivo',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
+.sources-intro{font-size:13.5px;color:var(--ink-soft);max-width:80ch;margin-bottom:20px}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.src-block{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--yellow);border-radius:12px;padding:18px 20px}
+.src-block h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:10px}
+.src-block ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.src-block li{font-size:13px;line-height:1.45;color:var(--ink-soft);padding-left:14px;position:relative}
+.src-block li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-label="ARAG logo">
+        <svg viewBox="0 0 100 100" width="100%" height="100%" role="img">
+          <rect width="100" height="100" fill="#FFED00"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#111" stroke-width="7"/>
+          <text x="50" y="51.5" text-anchor="middle" dominant-baseline="central"
+                font-family="'Archivo',Arial,sans-serif" font-weight="800"
+                font-size="25" letter-spacing="-0.5" fill="#111">ARAG</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>ARAG Rechtsbijstand</strong>
+        <span>Afdeling Letsel</span>
+      </div>
+    </div>
+    <div class="byline">
+      Beroepsproduct &middot; afstudeeronderzoek<br>
+      door <b>Erva Altun Kari</b> &middot; Hogeschool Utrecht
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Argumentatietool</div>
+  <h1>De Rotterdamse Schaal, <em>juridisch onderbouwd</em> richting de wederpartij</h1>
+  <p>Verzekeraars voeren steeds dezelfde bezwaren aan tegen de Rotterdamse Schaal. Deze tool helpt u de schaal vanaf het eerste voorstel goed te onderbouwen én koppelt elk veelvoorkomend bezwaar aan een weerlegging op grond van de artikelen 6:97 en 6:106 BW en relevante rechtspraak. Telkens met een kant-en-klare tekst voor uw correspondentie.</p>
+  <div class="hero-meta">
+    <div><span class="dot"></span> Onderbouwing vooraf + 7 bezwaren</div>
+    <div><span class="dot"></span> Per dossier invulbaar</div>
+    <div><span class="dot"></span> Direct bruikbare tekst</div>
+  </div>
+  <p class="peildatum">Stand van de Rotterdamse Schaal en de gebruikte bronnen: <b>juni 2026</b>. Bronnen kunnen wijzigen; controleer bij gebruik of de schaal, de rechtspraak en de aanbevelingen nog actueel zijn.</p>
+</section>
+
+<div class="wrap">
+  <aside class="side">
+    <h2>Onderbouwing &amp; bezwaren</h2>
+    <div id="nav"></div>
+  </aside>
+
+  <main>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="tag" id="p-tag">Bezwaar 1 van 7</span>
+        <h3 id="p-title"></h3>
+        <div class="objection" id="p-objection"></div>
+      </div>
+      <div class="panel-body">
+        <p class="section-label">Juridische weerlegging</p>
+        <div class="legal" id="p-legal"></div>
+        <div class="cites" id="p-cites"></div>
+
+        <div class="form">
+          <p class="section-label">Dossiergegevens invullen</p>
+          <div id="p-fields"></div>
+          <button class="gen-btn" id="gen">Weerleggingstekst genereren ↓</button>
+        </div>
+      </div>
+      <div class="output" id="output">
+        <div class="out-card">
+          <div class="out-top">
+            <span id="out-label">Weerlegging voor de wederpartij</span>
+            <button class="copy-btn" id="copy">Kopiëren</button>
+          </div>
+          <div class="out-text" id="out-text"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="sources">
+  <h2>Juridische bronnen bij deze tool</h2>
+  <p class="sources-intro">De weerleggingen in deze tool zijn gebaseerd op de onderstaande bronnen. Stand: juni 2026. Bij gebruik in een dossier wordt aangeraden te verwijzen naar de bron die op dat punt van toepassing is.</p>
+  <div class="sources-grid">
+    <div class="src-block">
+      <h3>Wetgeving</h3>
+      <ul>
+        <li>Art. 6:97 BW (begroting van de schade naar billijkheid; schatting wanneer de omvang niet nauwkeurig kan worden vastgesteld).</li>
+        <li>Art. 6:106 BW (recht op een naar billijkheid vast te stellen vergoeding bij aantasting in de persoon).</li>
+      </ul>
+    </div>
+    <div class="src-block">
+      <h3>Rechtspraak</h3>
+      <ul>
+        <li>HR 17 november 2000, ECLI:NL:HR:2000:AA8358 (Druijff/Bouw), r.o. 3.2: factoren bij de begroting.</li>
+        <li>HR 22 februari 2002, ECLI:NL:HR:2002:AD5356 (Taxibus), r.o. 4.3: aantasting in de persoon.</li>
+        <li>Hof Den Haag 4 februari 2025, ECLI:NL:GHDHA:2025:141: toepassing van de schaal door de strafrechter.</li>
+        <li>Rb. Zeeland-West-Brabant 9 april 2025, ECLI:NL:RBZWB:2025:2046, r.o. 5.4: schaal toegepast ondanks verweer van de verzekeraar.</li>
+        <li>Rb. Midden-Nederland 18 februari 2026, ECLI:NL:RBMNE:2026:697, r.o. 3.7: schaal als uitgangspunt door de civiele rechter.</li>
+      </ul>
+    </div>
+    <div class="src-block">
+      <h3>Schaal &amp; aanbevelingen</h3>
+      <ul>
+        <li>Hebly e.a., <i>De Rotterdamse schaal. Ordening van smartengeldbedragen bij letsel en andere persoonsaantastingen</i>, Raad voor de Rechtspraak/Erasmus Universiteit Rotterdam 2025.</li>
+        <li>Raad voor de Rechtspraak, <i>Aanbevelingen voor de begroting van smartengeld op basis van art. 6:106 BW. Rotterdamse Schaal</i>, 2025 (geldend vanaf 1 januari 2026), aanbeveling 1.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-line">
+    <div>Beroepsproduct bij het afstudeeronderzoek <i>“In hoeverre en op welke wijze kan de Rotterdamse Schaal worden toegepast bij de vaststelling van smartengeld”</i><br>door <b>Erva Altun Kari</b> (studentnummer 1814683) &middot; Hogeschool Utrecht, HBO-Rechten</div>
+    <div>ARAG Rechtsbijstand, afdeling Letsel<br>Juni 2026</div>
+  </div>
+  <p class="disclaimer">De gegenereerde teksten zijn standaardformuleringen die per dossier moeten worden gecontroleerd en aangepast aan de concrete omstandigheden. De Rotterdamse Schaal blijft een hulpmiddel naast jurisprudentie; de beoordelingsvrijheid van de rechter onder art. 6:97 BW staat steeds voorop.</p>
+  <p class="ai-note">De juridische inhoud van deze tool, namelijk de bezwaren, de weerleggingen en de verwijzingen naar de artikelen 6:97 en 6:106 BW en de rechtspraak, komt voort uit het eigen onderzoek van de auteur. De technische uitvoering van de tool (de opmaak en de werking in de browser) is met behulp van AI (Claude van Anthropic) tot stand gekomen en door de auteur gecontroleerd en aangepast.</p>
+</footer>
+
+<script>
+const DATA = [
+  {
+    proactive: true,
+    title: "Onderbouwing vooraf (voordat de wederpartij bezwaar maakt)",
+    objection: "Gebruik deze module bij het eerste voorstel aan de wederpartij. Door de Rotterdamse Schaal meteen goed te onderbouwen, voorkomt u dat de wederpartij de schaal terzijde schuift of het letsel in een lagere categorie plaatst.",
+    legal: `<p>De praktijk laat zien dat discussie met de wederpartij vaak ontstaat doordat de Rotterdamse Schaal bij het eerste voorstel niet of nauwelijks wordt onderbouwd. Door de schaal vanaf het begin te koppelen aan de medische gegevens, de gekozen categorie en de concrete gevolgen voor cliënt, staat het voorstel sterker en is er minder ruimte voor bezwaar.</p>
+    <p>Deze module helpt u om bij het eerste voorstel direct een volledige onderbouwing mee te sturen: de categorie en bandbreedte volgens de schaal, de individuele factoren die de positie binnen de bandbreedte bepalen, en een verwijzing naar de wettelijke grondslag (de artikelen 6:97 en 6:106 BW) en de aanbeveling van de Raad voor de Rechtspraak om het smartengeld in beginsel met behulp van de schaal te bepalen.</p>`,
+    cites: ["art. 6:97 BW", "art. 6:106 BW", "Raad voor de Rechtspraak 2025"],
+    fields: [
+      {id:"cat", label:"Letselcategorie volgens de schaal", ph:"bijv. ernstig hersenletsel"},
+      {id:"band", label:"Bandbreedte volgens de schaal", ph:"bijv. € 140.000 – € 185.000"},
+      {id:"medisch", label:"Medische / feitelijke onderbouwing", ph:"bijv. blijvende cognitieve beperkingen, blijkens rapport dr. X"},
+      {id:"factoren", label:"Individuele factoren in dit dossier", ph:"bijv. jonge leeftijd, blijvende beperkingen, verlies hobby"},
+      {id:"bedrag", label:"Voorgesteld smartengeldbedrag", ph:"bijv. € 150.000"}
+    ],
+    build: f => `Namens cliënt stel ik het smartengeld vast met behulp van de Rotterdamse Schaal. Sinds 1 januari 2026 beveelt de Raad voor de Rechtspraak aan om het smartengeld in beginsel met behulp van deze schaal te bepalen. De schaal is een hulpmiddel bij de begroting van smartengeld op grond van artikel 6:97 BW en laat de individuele, naar billijkheid vast te stellen vergoeding onder artikel 6:106 BW volledig intact.
+
+Het letsel van cliënt valt binnen de categorie ${f.cat||"[letselcategorie]"}, waarvoor de schaal een bandbreedte van ${f.band||"[bandbreedte]"} aangeeft. Deze indeling volgt uit de volgende medische en feitelijke gegevens: ${f.medisch||"[medische onderbouwing]"}.
+
+Bij de positionering binnen de bandbreedte zijn de volgende individuele omstandigheden van belang: ${f.factoren||"[individuele factoren]"}. Gelet op de aard en de ernst van het letsel en de gevolgen daarvan voor cliënt is een smartengeldbedrag van ${f.bedrag||"[bedrag]"} passend en billijk.
+
+Ik verzoek u dit voorstel te bevestigen. Mocht u op onderdelen een ander standpunt innemen, dan ontvang ik graag een gemotiveerde reactie, zodat wij daarover in overleg kunnen treden.`
+  },
+  {
+    title: "De Rotterdamse Schaal is geen wet en dus niet bindend",
+    objection: "De Rotterdamse Schaal heeft geen wettelijke status en is voor ons niet bindend; wij hoeven deze niet te volgen.",
+    legal: `<p>Dit standpunt berust op een onjuiste voorstelling van de functie van de schaal. De Rotterdamse Schaal is nooit bedoeld als bindende norm, maar als <strong>hulpmiddel bij de begroting van smartengeld onder artikel 6:97 BW</strong>. Op grond van dit artikel begroot de rechter de schade op de wijze die het beste aansluit bij de aard ervan, en schat hij deze zo nodig.</p>
+    <p>Juist omdat smartengeld niet exact te berekenen is, mag bij die begroting gebruik worden gemaakt van ordenende hulpmiddelen. Dat de schaal niet bindend is, doet niets af aan de bruikbaarheid ervan: hetzelfde geldt immers voor de Smartengeldgids waarop u zich beroept. De Raad voor de Rechtspraak heeft bovendien per 1 januari 2026 aanbevolen het smartengeld <strong>in beginsel met behulp van de Rotterdamse Schaal te bepalen</strong>.</p>`,
+    cites: ["art. 6:97 BW", "Raad voor de Rechtspraak 2025"],
+    fields: [
+      {id:"cat", label:"Letselcategorie volgens de schaal", ph:"bijv. ernstig hersenletsel"},
+      {id:"band", label:"Bandbreedte volgens de schaal", ph:"bijv. € 140.000 – € 185.000"}
+    ],
+    build: f => `Uw stelling dat de Rotterdamse Schaal niet bindend is, miskent de functie van het instrument. De schaal is een hulpmiddel bij de begroting van smartengeld op grond van artikel 6:97 BW, dat de rechter de vrijheid geeft de schade te begroten op de wijze die het beste aansluit bij de aard ervan en deze zo nodig te schatten.
+
+Dat de schaal niet bindend is, doet niet af aan haar bruikbaarheid; hetzelfde geldt immers voor de door u gehanteerde Smartengeldgids. Wij hanteren de schaal dan ook niet als bindende norm, maar als ordenend uitgangspunt, in lijn met de aanbeveling van de Raad voor de Rechtspraak om het smartengeld per 1 januari 2026 in beginsel met behulp van de Rotterdamse Schaal te bepalen.
+
+In dit dossier valt het letsel binnen de categorie ${f.cat||"[letselcategorie]"}, waarvoor de schaal een bandbreedte van ${f.band||"[bandbreedte]"} aangeeft. Wij verzoeken u uw standpunt op dit punt te heroverwegen.`
+  },
+  {
+    title: "Alleen de Smartengeldgids is leidend",
+    objection: "Wij hanteren uitsluitend de Smartengeldgids; die is gebaseerd op concrete uitspraken en daarmee leidend.",
+    legal: `<p>De Smartengeldgids en de Rotterdamse Schaal sluiten elkaar niet uit, maar vullen elkaar aan. Beide zijn <strong>gebaseerd op door de rechter toegekende bedragen</strong>; geen van beide is een wettelijke norm. De Hoge Raad verlangt dat bij de begroting wordt gelet op bedragen in vergelijkbare gevallen, maar schrijft daarvoor geen specifiek naslagwerk voor.</p>
+    <p>De Rotterdamse Schaal is juist ontwikkeld omdat de bestaande praktijk, waaronder het gebruik van de Smartengeldgids, leidde tot grote onderlinge verschillen tussen vergelijkbare zaken en daarmee tot onvoorspelbaarheid. De schaal ordent diezelfde rechtspraak en brengt meer consistentie aan. Het is dan ook niet houdbaar de schaal terzijde te schuiven louter omdat zij naast de Smartengeldgids bestaat.</p>`,
+    cites: ["art. 6:97 BW", "HR-criterium vergelijkbare gevallen", "Hebly & Lindenbergh 2025"],
+    fields: [
+      {id:"cat", label:"Letselcategorie volgens de schaal", ph:"bijv. middelzwaar elleboogletsel"},
+      {id:"uitspraak", label:"Vergelijkbare uitspraak ter onderbouwing", ph:"bijv. Rb. Midden-Nederland, ECLI:NL:..."}
+    ],
+    build: f => `U stelt dat uitsluitend de Smartengeldgids leidend is. Dat standpunt deel ik niet. De Smartengeldgids en de Rotterdamse Schaal zijn beide gebaseerd op door de rechter toegekende bedragen en beide niet bindend; zij vullen elkaar aan. De Hoge Raad verlangt dat bij de begroting wordt gelet op bedragen in vergelijkbare gevallen, maar schrijft daarvoor geen specifiek naslagwerk voor.
+
+De Rotterdamse Schaal ordent dezelfde rechtspraak waarop de Smartengeldgids berust en is juist ontwikkeld om de grote onderlinge verschillen tussen vergelijkbare zaken te verkleinen. Het terzijdeschuiven van de schaal enkel omdat zij naast de Smartengeldgids bestaat, is daarom niet houdbaar.
+
+Het letsel in dit dossier valt binnen de categorie ${f.cat||"[letselcategorie]"}. Ter onderbouwing verwijs ik daarbij naar ${f.uitspraak||"[vergelijkbare uitspraak]"}, waaruit een met de schaal overeenstemmend bedrag volgt.`
+  },
+  {
+    title: "Smartengeld moet individueel worden bepaald, niet via standaardbedragen",
+    objection: "Smartengeld moet naar billijkheid en op basis van alle omstandigheden van het geval worden vastgesteld; een schaal met standaardbedragen past daar niet bij.",
+    legal: `<p>Dit bezwaar berust op een misverstand over de werking van de schaal. De Rotterdamse Schaal werkt niet met vaste bedragen, maar met <strong>bandbreedtes per categorie</strong>, waarbinnen op grond van de concrete omstandigheden een passend bedrag wordt gekozen. Factoren zoals leeftijd, herstelverwachting en de gevolgen voor het dagelijks leven bepalen de positie binnen de bandbreedte.</p>
+    <p>De schaal vervangt de individuele beoordeling dus niet, maar structureert deze. De individuele, op billijkheid gebaseerde vaststelling onder de artikelen 6:106 en 6:97 BW blijft volledig intact. Ook de Raad voor de Rechtspraak benadrukt dat steeds <strong>maatwerk</strong> wordt geleverd en dat gemotiveerd boven of onder de bandbreedte kan worden uitgekomen.</p>`,
+    cites: ["art. 6:106 BW", "art. 6:97 BW", "Raad voor de Rechtspraak 2025"],
+    fields: [
+      {id:"cat", label:"Letselcategorie volgens de schaal", ph:"bijv. ernstig handletsel"},
+      {id:"factoren", label:"Individuele factoren in dit dossier", ph:"bijv. jonge leeftijd, blijvende beperkingen, verlies hobby"},
+      {id:"bedrag", label:"Gevorderd bedrag binnen de bandbreedte", ph:"bijv. € 25.000"}
+    ],
+    build: f => `U voert aan dat smartengeld individueel naar billijkheid moet worden vastgesteld en dat een schaal daar niet bij past. Dat bezwaar berust op een misverstand over de werking van de Rotterdamse Schaal. De schaal werkt niet met vaste bedragen, maar met bandbreedtes per categorie, waarbinnen op grond van de concrete omstandigheden een passend bedrag wordt gekozen.
+
+De individuele, op billijkheid gebaseerde beoordeling onder de artikelen 6:106 en 6:97 BW blijft daarmee volledig intact; de schaal structureert die beoordeling slechts. Dit sluit aan bij de aanbeveling van de Raad voor de Rechtspraak, die benadrukt dat steeds maatwerk wordt geleverd en dat gemotiveerd boven of onder de bandbreedte kan worden uitgekomen.
+
+In dit dossier valt het letsel binnen de categorie ${f.cat||"[letselcategorie]"}. Bij de positionering binnen de bandbreedte zijn de volgende individuele omstandigheden van belang: ${f.factoren||"[individuele factoren]"}. Op grond daarvan is een smartengeldbedrag van ${f.bedrag||"[bedrag]"} passend en billijk.`
+  },
+  {
+    title: "Het letsel valt in een lagere categorie",
+    objection: "Wij delen de categorie-indeling niet; volgens ons is geen sprake van zwaar maar van middelzwaar letsel, met een lager bedrag tot gevolg.",
+    legal: `<p>De categorie-indeling is in de praktijk het meest voorkomende discussiepunt en heeft directe invloed op de hoogte van het smartengeld. De indeling vindt plaats op grond van de <strong>aard en ernst van het letsel en de gevolgen daarvan</strong> voor de benadeelde, dezelfde factoren die de Hoge Raad bepalend acht bij de begroting.</p>
+    <p>Een lagere indeling moet daarom worden onderbouwd met de medische en feitelijke gegevens van het dossier; een enkele andersluidende kwalificatie volstaat niet. Door de indeling expliciet te koppelen aan de medische stukken en de concrete gevolgen, wordt duidelijk dat de gekozen categorie de juiste is.</p>`,
+    cites: ["art. 6:97 BW", "HR-factoren aard en ernst letsel", "Rotterdamse Schaal, indelingscriteria"],
+    fields: [
+      {id:"cat", label:"Door ARAG bepleite categorie", ph:"bijv. ernstig elleboogletsel"},
+      {id:"medisch", label:"Medische / feitelijke onderbouwing", ph:"bijv. blijvende functiebeperking 18%, blijkens rapport dr. X"},
+      {id:"gevolgen", label:"Concrete gevolgen voor cliënt", ph:"bijv. kan beroep niet meer uitoefenen"}
+    ],
+    build: f => `U bestrijdt de categorie-indeling en bepleit een lagere categorie. De indeling vindt echter plaats op grond van de aard en ernst van het letsel en de gevolgen daarvan voor de benadeelde, dezelfde factoren die de Hoge Raad bepalend acht bij de begroting van smartengeld. Een lagere indeling dient daarom met medische en feitelijke gegevens te worden onderbouwd; een enkele andersluidende kwalificatie volstaat niet.
+
+In dit dossier is sprake van de categorie ${f.cat||"[categorie]"}. Dit volgt uit de volgende medische en feitelijke gegevens: ${f.medisch||"[medische onderbouwing]"}. De concrete gevolgen voor cliënt onderstrepen de ernst van het letsel: ${f.gevolgen||"[concrete gevolgen]"}.
+
+Gelet hierop is de door u bepleite lagere indeling niet houdbaar en handhaaf ik de genoemde categorie.`
+  },
+  {
+    title: "De schaal is te nieuw en nog niet gevestigd in de rechtspraak",
+    objection: "De Rotterdamse Schaal is pas in 2025 gepubliceerd en nog niet in de rechtspraak gevestigd; daar kunnen wij ons niet op baseren.",
+    legal: `<p>De schaal wordt in de rechtspraak inmiddels daadwerkelijk toegepast. Zo heeft de <strong>Rechtbank Midden-Nederland</strong> geoordeeld dat de Rotterdamse Schaal richting geeft bij het bepalen van de hoogte van het smartengeld, en heeft het <strong>Gerechtshof Den Haag</strong> bij de vaststelling aansluiting gezocht bij de categorieën en bandbreedtes van de schaal.</p>
+    <p>Bovendien is een verweer als het uwe al door de rechter verworpen. In een deelgeschil bij de <strong>Rechtbank Zeeland-West-Brabant</strong> wees de verzekeraar de schaal af omdat deze zich nog in de consultatiefase bevond en beriep zij zich op lagere bedragen uit de Smartengeldgids. De kantonrechter ging daarin niet mee: de Smartengeldgids is slechts een leidraad waarvan mag worden afgeweken, en het was redelijk om bij de begroting ook acht te slaan op de Rotterdamse Schaal. De rechter kende een hoger bedrag toe dan de verzekeraar had aangeboden.</p>
+    <p>Daar komt bij dat de schaal niet vrijblijvend is ontstaan: zij is in opdracht van de Raad voor de Rechtspraak ontwikkeld, gebaseerd op bestaande Nederlandse rechtspraak en sinds 1 januari 2026 onderdeel van de aanbevolen werkwijze. Dat de schaal recent is, is dus geen grond om haar terzijde te schuiven.</p>`,
+    cites: ["Rb. Zeeland-West-Brabant 9 april 2025", "Rb. Midden-Nederland 18 februari 2026", "Hof Den Haag 4 februari 2025", "Raad voor de Rechtspraak 2025"],
+    fields: [
+      {id:"cat", label:"Letselcategorie volgens de schaal", ph:"bijv. ernstig hersenletsel"},
+      {id:"uitspraak", label:"Toepasselijke / vergelijkbare uitspraak", ph:"bijv. Hof Den Haag, ECLI:NL:GHDHA:2025:141"}
+    ],
+    build: f => `U stelt dat de Rotterdamse Schaal te nieuw is om op te baseren. Die stelling gaat niet op. De schaal wordt in de rechtspraak inmiddels daadwerkelijk toegepast: de Rechtbank Midden-Nederland heeft geoordeeld dat de schaal richting geeft bij het bepalen van de hoogte van het smartengeld, en het Gerechtshof Den Haag heeft bij de vaststelling aansluiting gezocht bij de categorieën en bandbreedtes van de schaal.
+
+Een verweer als het uwe is bovendien al door de rechter verworpen. In een deelgeschil bij de Rechtbank Zeeland-West-Brabant wees de verzekeraar de schaal af omdat deze nog in de consultatiefase verkeerde en beriep zij zich op lagere bedragen uit de Smartengeldgids. De kantonrechter volgde dat standpunt niet: de Smartengeldgids is slechts een leidraad waarvan mag worden afgeweken, en het was redelijk om bij de begroting ook acht te slaan op de Rotterdamse Schaal. De rechter kende vervolgens een hoger bedrag toe dan de verzekeraar had aangeboden.
+
+Bovendien is de schaal in opdracht van de Raad voor de Rechtspraak ontwikkeld, gebaseerd op bestaande Nederlandse rechtspraak, en sinds 1 januari 2026 onderdeel van de aanbevolen werkwijze. De recente publicatiedatum is dan ook geen grond om de schaal terzijde te schuiven.
+
+In dit dossier valt het letsel binnen de categorie ${f.cat||"[letselcategorie]"}; ter onderbouwing verwijs ik naar ${f.uitspraak||"[uitspraak]"}.`
+  },
+  {
+    title: "Het gevorderde bedrag is te hoog binnen de bandbreedte",
+    objection: "Ook als de categorie klopt, vorderen jullie een bedrag aan de bovenkant van de bandbreedte; dat is niet gerechtvaardigd.",
+    legal: `<p>De positie binnen de bandbreedte wordt bepaald door de <strong>concrete omstandigheden van het geval</strong>. De schaal noemt per categorie de factoren die de hoogte beïnvloeden, zoals de leeftijd van het slachtoffer, de herstelverwachting, de intensiteit van de pijn en de gederfde levensvreugde. Daarnaast mag op grond van de rechtspraak de aard van de aansprakelijkheid en de ernst van het verwijt worden meegewogen.</p>
+    <p>Een bedrag aan de bovenkant van de bandbreedte is gerechtvaardigd wanneer deze factoren in het nadeel van de benadeelde uitvallen. Door die factoren expliciet te benoemen en aan het dossier te koppelen, wordt de gevraagde positie binnen de bandbreedte navolgbaar onderbouwd.</p>`,
+    cites: ["art. 6:97 BW", "HR-factoren (leeftijd, herstel, pijn)", "Rotterdamse Schaal, factoren binnen bandbreedte"],
+    fields: [
+      {id:"cat", label:"Letselcategorie & bandbreedte", ph:"bijv. ernstig hersenletsel, € 140.000 – € 185.000"},
+      {id:"factoren", label:"Verzwarende factoren in dit dossier", ph:"bijv. jonge leeftijd, geen herstelverwachting, ernstige beperkingen"},
+      {id:"bedrag", label:"Gevorderd bedrag", ph:"bijv. € 150.000"}
+    ],
+    build: f => `U meent dat het gevorderde bedrag te hoog ligt binnen de bandbreedte. De positie binnen de bandbreedte wordt echter bepaald door de concrete omstandigheden van het geval. De schaal noemt per categorie de factoren die de hoogte beïnvloeden, zoals leeftijd, herstelverwachting, de intensiteit van de pijn en de gederfde levensvreugde. Daarnaast mogen op grond van de rechtspraak de aard van de aansprakelijkheid en de ernst van het verwijt worden meegewogen.
+
+In dit dossier (categorie ${f.cat||"[categorie en bandbreedte]"}) vallen de volgende factoren in het nadeel van cliënt uit: ${f.factoren||"[verzwarende factoren]"}. Deze omstandigheden rechtvaardigen een positie aan de bovenzijde van de bandbreedte.
+
+Het gevorderde bedrag van ${f.bedrag||"[bedrag]"} is daarmee navolgbaar onderbouwd en passend.`
+  },
+  {
+    title: "De schaal beperkt de individuele beoordeling juist",
+    objection: "Door met categorieën en standaardbedragen te werken, gaat de Rotterdamse Schaal voorbij aan de persoonlijke situatie van het slachtoffer.",
+    legal: `<p>Het tegendeel is het geval. De schaal schrijft per categorie uitdrukkelijk voor dat <strong>binnen de bandbreedte rekening wordt gehouden met de individuele factoren</strong> van het slachtoffer. De schaal vervangt de persoonlijke beoordeling dus niet, maar dwingt juist tot het expliciet benoemen daarvan.</p>
+    <p>De schaal zelf benadrukt dat het aan de beoordelaar is om per geval te bepalen of het beschreven smartengeldniveau passend is, en bevat geen normatieve keuzes die de individuele beoordeling inperken. Het gebruik van de schaal en het recht op een individuele, naar billijkheid vast te stellen vergoeding onder artikel 6:106 BW gaan dus hand in hand.</p>`,
+    cites: ["art. 6:106 BW", "art. 6:97 BW", "Rotterdamse Schaal, karakter als hulpmiddel"],
+    fields: [
+      {id:"persoonlijk", label:"Persoonlijke omstandigheden cliënt", ph:"bijv. verlies van zelfstandigheid, afhankelijkheid van zorg"},
+      {id:"impact", label:"Impact op het dagelijks leven", ph:"bijv. kan niet meer sporten, sociale isolatie"}
+    ],
+    build: f => `U stelt dat de Rotterdamse Schaal de individuele beoordeling beperkt. Het tegendeel is juist. De schaal schrijft per categorie uitdrukkelijk voor dat binnen de bandbreedte rekening wordt gehouden met de individuele factoren van het slachtoffer, en dwingt daarmee juist tot het expliciet benoemen van de persoonlijke situatie. De schaal bevat geen normatieve keuzes die de individuele beoordeling inperken.
+
+Het gebruik van de schaal en het recht op een individuele, naar billijkheid vast te stellen vergoeding onder artikel 6:106 BW gaan dan ook hand in hand. In dit dossier zijn de volgende persoonlijke omstandigheden bepalend: ${f.persoonlijk||"[persoonlijke omstandigheden]"}. De impact op het dagelijks leven van cliënt is aanzienlijk: ${f.impact||"[impact dagelijks leven]"}.
+
+Deze omstandigheden zijn binnen de bandbreedte verdisconteerd, zodat van een miskenning van de persoonlijke situatie geen sprake is.`
+  }
+];
+
+let active = 0;
+const nav = document.getElementById('nav');
+DATA.forEach((d,i)=>{
+  const b = document.createElement('button');
+  b.className = 'nav-item'+(i===0?' active':'')+(d.proactive?' nav-proactive':'');
+  const label = d.proactive ? '★' : i;
+  b.innerHTML = `<span class="nav-num">${label}</span><span>${d.title}</span>`;
+  b.onclick = ()=>select(i);
+  nav.appendChild(b);
+});
+
+function select(i){
+  active = i;
+  document.querySelectorAll('.nav-item').forEach((n,k)=>n.classList.toggle('active',k===i));
+  const d = DATA[i];
+  document.getElementById('p-tag').textContent = d.proactive ? 'Onderbouwing vooraf' : `Bezwaar ${i} van 7`;
+  document.getElementById('p-title').textContent = d.title;
+  document.getElementById('p-objection').textContent = d.objection;
+  document.getElementById('p-legal').innerHTML = d.legal;
+  document.querySelector('.objection').classList.toggle('is-proactive', !!d.proactive);
+  document.getElementById('out-label').textContent = d.proactive ? 'Onderbouwing voor het eerste voorstel' : 'Weerlegging voor de wederpartij';
+  const cs = document.getElementById('p-cites');
+  cs.innerHTML = '';
+  d.cites.forEach(c=>{const s=document.createElement('span');s.className='cite';s.textContent=c;cs.appendChild(s)});
+  const ff = document.getElementById('p-fields');
+  ff.innerHTML = '';
+  d.fields.forEach(fd=>{
+    const wrap=document.createElement('div');wrap.className='field';
+    wrap.innerHTML = `<label>${fd.label}</label><input id="fld-${fd.id}" placeholder="${fd.ph}">`;
+    ff.appendChild(wrap);
+  });
+  document.getElementById('output').classList.remove('show');
+  window.scrollTo({top: document.querySelector('.panel').offsetTop - 80, behavior:'smooth'});
+}
+
+const PEILDATUM = 'juni 2026';
+document.getElementById('gen').onclick = ()=>{
+  const d = DATA[active];
+  const vals = {};
+  d.fields.forEach(fd=>{vals[fd.id]=document.getElementById('fld-'+fd.id).value.trim()});
+  const stamp = `\n\nOnderbouwing opgesteld met de Argumentatietool Rotterdamse Schaal; stand van de schaal en bronnen: ${PEILDATUM}.`;
+  document.getElementById('out-text').textContent = d.build(vals) + stamp;
+  document.getElementById('output').classList.add('show');
+  document.getElementById('copy').textContent = 'Kopiëren';
+  document.getElementById('copy').classList.remove('done');
+  document.getElementById('output').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+
+document.getElementById('copy').onclick = ()=>{
+  const t = document.getElementById('out-text').textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b = document.getElementById('copy');
+    b.textContent = 'Gekopieerd ✓'; b.classList.add('done');
+    setTimeout(()=>{b.textContent='Kopiëren';b.classList.remove('done')},2200);
+  });
+};
+
+select(0);
+</script>
+</body>
+</html>
